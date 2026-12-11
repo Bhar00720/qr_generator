@@ -1,27 +1,30 @@
 # Free QR Code Generator — No Sign Up, Instant High-Res Download
 
-> Free QR Code Generator is a client-side utility to create permanent, high-resolution QR codes for URLs, WiFi networks, vCards, SMS, and emails with custom center logos and colors.
+> Free QR Code Generator is a client-side studio for creating permanent, high-resolution static QR codes across 9 payload formats with custom module patterns, finder eyes, gradients, CTA frames, center icons/logos, true vector SVG export, batch contact sheets, and offline QR verification.
 
 Website: https://qr-generator.corelumetech.in/
 Developer & Publisher: Corelume Tech (https://corelumetech.in)
-Privacy Policy: 100% Client-Side Processing. No user data, files, or strings are collected, stored, or transmitted to any server.
+Contact: contact@corelumetech.in
+Privacy Policy: 100% Client-Side Processing. No user data, files, images, or QR payloads are collected, stored, or transmitted to any server.
 
 ## Overview
-Free QR Code Generator is a client-side utility to create permanent, high-resolution QR codes for URLs, WiFi networks, vCards, SMS, and emails with custom center logos and colors.
+Corelume QR Studio is a zero-signup, browser-local utility for generating permanent static QR codes. Every code encodes its direct payload without intermediary redirect servers, ensuring permanent scannability.
 
 ## Core Features
-- Custom center logo embedding with high error correction (Level H)
-- Permanent QR codes with zero expiration date and no sign-up required
-- Dynamic QR presets: URLs, Wi-Fi passwords, vCard contact cards, pre-filled emails, and SMS
-- Custom foreground and background color palette customization
-- Batch QR code generation for processing multiple links simultaneously
-- High-resolution 512x512 PNG download ready for digital and print media
+- **9 Encoded Payload Standards**: URL / Text, Wi-Fi (WPA/WPA2/WEP/Open), vCard 3.0 Contacts, Email (`mailto:`), SMS (`SMSTO:`), WhatsApp (`wa.me`), Calendar Events (`VEVENT`), Geo Coordinates (`geo:`), and UPI Payment (`upi://pay`).
+- **Custom Matrix Rendering Engine**: Live 100ms-debounced HTML5 Canvas preview paired with True Vector SVG export.
+- **Designer Styling Studio**: 5 module patterns (Square, Rounded, Dots, Diamond, Vertical Bars), 4 corner finder eye styles (Classic, Rounded, Circle, Leaf), independent eye accent color, Solid or Linear Gradient foreground fills, and 4 CTA frames (None, Bottom Pill, Retro Ticket, Minimal Border).
+- **Center Logo & Icon Studio**: 8 built-in crisp vector icon presets plus custom image upload, adjustable 15%–28% size, rounded badge backing, and automatic Level H (30%) error correction lock.
+- **Live Scannability & Contrast Meter**: Real-time WCAG luminance contrast ratio, grid density, and error correction readout.
+- **Pro Export Suite**: 512px / 1024px / 2048px PNG download, True Vector SVG download, Copy Image to Clipboard, and Print Sticker Sheet.
+- **Batch QR Studio**: Multi-line styled QR generator with per-item PNG/SVG downloads and unified Contact Sheet PNG export.
+- **Offline QR Verifier & History**: Drag-and-drop or `Ctrl+V` QR image decoding via `BarcodeDetector` plus a 12-item local history archive in `localStorage`.
 
 ## Benchmarks & Technical Specifications
-- 100% Permanent QR codes (no redirects or subscription lockouts)
-- 512x512 Ultra-high-resolution canvas rendering
-- Level H Error Correction (supports up to 30% logo coverage)
-- Zero tracking, zero cookies, 100% private client-side generation
+- 100% Permanent Static QR codes (zero expiration or subscription lockouts)
+- Up to 2048x2048px PNG + infinite-scale True Vector SVG
+- Automatic Level H Error Correction (up to 30% recovery) when logos are active
+- 100% client-side execution with Paper Light / Studio Dark themes and Web Audio tactile SFX
 
 ## Ecosystem Tools by Corelume Tech
 - Omni Calculator: https://calculator.corelumetech.in/

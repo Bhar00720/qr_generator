@@ -43,12 +43,14 @@
         "priceCurrency": "USD"
       },
       "featureList": [
-        "Permanent QR codes with zero expiration date",
-        "Custom center logo embedding with high error correction",
-        "Dynamic presets: URL, Wi-Fi, vCard, Email, and SMS",
-        "Custom foreground and background color customization",
-        "High-resolution 512x512 PNG download",
-        "Batch QR code generation for multiple links"
+        "9 encoded payload types: URL/Text, Wi-Fi, vCard, Email, SMS, WhatsApp, Calendar Event, Geo Location, and UPI Payment",
+        "True vector SVG and high-resolution PNG export up to 2048x2048px",
+        "Custom module patterns (Square, Rounded, Dots, Diamond, Vertical Bars) and Finder Eye styles",
+        "Solid and Linear Gradient foreground fills with independent Finder Eye accent colors",
+        "Designer CTA frames and built-in vector icon presets plus custom logo studio with auto Level H error correction",
+        "Live WCAG scannability and contrast meter",
+        "Batch QR Studio with multi-QR Contact Sheet PNG export",
+        "Client-side QR image verifier and local history archive"
       ],
       "author": {
         "@type": "Organization",
@@ -104,15 +106,23 @@
           "name": "Do the QR codes created on this website expire?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. All QR codes generated here are permanent static QR codes containing the direct encoded payload. They do not route through intermediary redirect servers, meaning they will work forever with zero expiration dates or monthly subscription fees."
+            "text": "No. All QR codes generated here are permanent static QR codes containing the direct encoded payload. They do not route through intermediary redirect servers, meaning they will work forever with zero expiration dates or subscription fees."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I add my company or personal logo to the center of the QR code?",
+          "name": "Can I export true vector SVG and print-ready high-resolution PNG files?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Simply upload your logo in the \"Custom Logo (Optional)\" field. The generator automatically applies Level H Error Correction (allowing up to 30% visual coverage) and renders your logo crisp in the center of the high-resolution canvas."
+            "text": "Yes. You can export crisp true vector SVG files for infinite scaling in print or design software, as well as high-resolution PNG files at 512px, 1024px, or 2048px, copy directly to the clipboard, or print a multi-sticker sheet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the custom logo and icon studio preserve scannability?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Whenever you select a built-in vector icon preset or upload your own logo, the engine automatically locks Error Correction to Level H (30% recovery capacity) and computes a live WCAG contrast and scannability rating."
           }
         },
         {
@@ -120,15 +130,15 @@
           "name": "What formats can I encode with this QR tool?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can generate QR codes for standard website URLs, Wi-Fi network credentials (WPA/WPA2/WEP), vCard business contacts, pre-filled email messages, and SMS dispatch."
+            "text": "You can encode 9 payload types: Website URLs or plain text, Wi-Fi credentials (WPA/WPA2/WEP), vCard 3.0 contacts, Emails, SMS, WhatsApp chats, Calendar VEVENT invites, Geo coordinates, and UPI payment links."
           }
         },
         {
           "@type": "Question",
-          "name": "Is my data secure and private when generating QR codes?",
+          "name": "Is my data secure and private when generating or verifying QR codes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "100% private. QR generation runs completely inside your browser client-side using JavaScript. Your text, Wi-Fi passwords, and contact info are never uploaded to our servers or saved in any database."
+            "text": "100% private. QR generation, styling, batch contact sheet rendering, and image verification run completely inside your browser client-side using JavaScript. Your Wi-Fi passwords, contacts, and payment links never leave your device."
           }
         }
       ]
@@ -136,426 +146,871 @@
   ]
 }
     </script>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Theme FOUC Prevention -->
+    <script>
+      (function(){
+        try {
+          var t = localStorage.getItem('corelume-theme') || 'light';
+          document.documentElement.setAttribute('data-theme', t);
+        } catch(e) { document.documentElement.setAttribute('data-theme', 'light'); }
+      })();
+    </script>
+
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- QRCode.js Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://quge5.com/88/tag.min.js" data-zone="266633" async data-cfasync="false"></script>
     <link rel="icon" href="favicon.jpg" type="image/jpeg">
 </head>
 <body>
-    <div class="app-container">
+    <!-- Top Studio Bar -->
+    <header class="studio-topbar">
+        <div class="topbar-inner">
+            <a href="https://corelumetech.in" class="brand-lockup" aria-label="Corelume Tech Home">
+                <span class="brand-badge"><i class="fa-solid fa-qrcode"></i></span>
+                <span class="brand-serial">CORELUME // 05</span>
+                <span class="led-dot" title="Client-side engine active"></span>
+                <span class="badge-client">CLIENT-SIDE</span>
+            </a>
 
-        <main class="generator-wrapper">
-            <div class="card settings-card">
-                <h1>Free QR Code Generator — No Sign Up, Instant High-Res Download</h1>
-                <p class="subtitle">Create and customize your QR codes instantly.</p>
+            <nav class="suite-nav" aria-label="Corelume Tools Suite">
+                <a href="https://calculator.corelumetech.in/" class="suite-link">Calculator</a>
+                <a href="https://color-generator.corelumetech.in/" class="suite-link">Color</a>
+                <a href="https://dev-tools.corelumetech.in/" class="suite-link">Dev</a>
+                <a href="https://password-generator.corelumetech.in/" class="suite-link">Password</a>
+                <a href="https://qr-generator.corelumetech.in/" class="suite-link active" aria-current="page">QR</a>
+                <a href="https://text-tools.corelumetech.in/" class="suite-link">Text</a>
+            </nav>
 
-                <div class="input-group">
-                    <label for="qr-type">QR Code Type</label>
-                    <select id="qr-type" class="form-control">
-                        <option value="url">URL / Text</option>
-                        <option value="wifi">WiFi</option>
-                        <option value="vcard">vCard</option>
-                        <option value="email">Email</option>
-                        <option value="sms">SMS</option>
-                    </select>
-                </div>
-
-                <!-- URL / Text -->
-                <div id="inputs-url" class="type-inputs active">
-                    <div class="input-group">
-                        <label for="qr-text">Website URL or Text</label>
-                        <textarea id="qr-text" class="form-control" placeholder="https://example.com" rows="3"></textarea>
-                    </div>
-                </div>
-
-                <!-- WiFi -->
-                <div id="inputs-wifi" class="type-inputs">
-                    <div class="input-group">
-                        <label for="wifi-ssid">Network Name (SSID)</label>
-                        <input type="text" id="wifi-ssid" class="form-control" placeholder="MyWiFiNetwork">
-                    </div>
-                    <div class="input-group">
-                        <label for="wifi-password">Password</label>
-                        <input type="password" id="wifi-password" class="form-control" placeholder="Password">
-                    </div>
-                    <div class="input-group">
-                        <label for="wifi-encryption">Encryption</label>
-                        <select id="wifi-encryption" class="form-control">
-                            <option value="WPA">WPA/WPA2</option>
-                            <option value="WEP">WEP</option>
-                            <option value="nopass">None</option>
-                        </select>
-                    </div>
-                    <div class="input-group checkbox-group">
-                        <label>
-                            <input type="checkbox" id="wifi-hidden"> Hidden Network
-                        </label>
-                    </div>
-                </div>
-
-                <!-- vCard -->
-                <div id="inputs-vcard" class="type-inputs">
-                    <div class="input-row">
-                        <div class="input-group"><label>First Name</label><input type="text" id="vcard-fname" class="form-control"></div>
-                        <div class="input-group"><label>Last Name</label><input type="text" id="vcard-lname" class="form-control"></div>
-                    </div>
-                    <div class="input-group"><label>Phone</label><input type="tel" id="vcard-phone" class="form-control"></div>
-                    <div class="input-group"><label>Email</label><input type="email" id="vcard-email" class="form-control"></div>
-                    <div class="input-group"><label>Company</label><input type="text" id="vcard-company" class="form-control"></div>
-                </div>
-
-                <!-- Email -->
-                <div id="inputs-email" class="type-inputs">
-                    <div class="input-group"><label>Email Address</label><input type="email" id="email-to" class="form-control"></div>
-                    <div class="input-group"><label>Subject</label><input type="text" id="email-sub" class="form-control"></div>
-                    <div class="input-group"><label>Message</label><textarea id="email-msg" class="form-control" rows="2"></textarea></div>
-                </div>
-
-                <!-- SMS -->
-                <div id="inputs-sms" class="type-inputs">
-                    <div class="input-group"><label>Phone Number</label><input type="tel" id="sms-phone" class="form-control"></div>
-                    <div class="input-group"><label>Message</label><textarea id="sms-msg" class="form-control" rows="2"></textarea></div>
-                </div>
-
-                <div class="color-options">
-                    <div class="input-group color-group">
-                        <label for="color-dark">QR Color</label>
-                        <input type="color" id="color-dark" value="#000000">
-                    </div>
-                    <div class="input-group color-group">
-                        <label for="color-light">Background</label>
-                        <input type="color" id="color-light" value="#ffffff">
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <label for="qr-logo"><i class="fa-solid fa-image"></i> Custom Logo (Optional)</label>
-                    <input type="file" id="qr-logo" class="form-control" accept="image/*" style="padding: 8px;">
-                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">Upload a logo to center it inside your QR Code.</p>
-                </div>
-
-                <button class="btn-primary" id="btn-generate">Generate QR Code</button>
-            </div>
-
-            <div class="card result-card">
-                <h2>Your QR Code</h2>
-                <div class="qr-container" id="qrcode">
-                    <!-- QR code will be rendered here -->
-                    <div class="placeholder-text">Enter text and click Generate</div>
-                </div>
-                
-                <button class="btn-secondary" id="btn-download" disabled>
-                    <i class="fa-solid fa-download"></i> Download PNG
+            <div class="studio-controls">
+                <button id="btn-shortcuts" class="icon-chip" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
+                    <i class="fa-regular fa-keyboard"></i>
+                </button>
+                <button id="btn-sfx-toggle" class="icon-chip" title="Toggle Tactile Click Audio" aria-label="Toggle Sound Effects">
+                    <i class="fa-solid fa-volume-xmark"></i><span>SFX</span>
+                </button>
+                <button id="btn-theme-toggle" class="icon-chip" title="Toggle Paper Light / Studio Dark" aria-label="Toggle Color Theme">
+                    <i class="fa-solid fa-moon"></i>
                 </button>
             </div>
-
-        
-    
-
-
-    
-    
-
-
-  
-        </main>
-
-        <div class="card batch-card">
-            <h2><i class="fa-solid fa-layer-group"></i> Batch QR Generator</h2>
-            <p class="subtitle">Paste multiple strings (one per line) to generate multiple QR codes at once.</p>
-            <div class="input-group">
-                <textarea id="batch-text" class="form-control" rows="5" placeholder="https://example.com/1&#10;https://example.com/2"></textarea>
-            </div>
-            <button class="btn-primary" id="btn-batch-generate">Generate Batch QRs</button>
-            <div id="batch-results" class="batch-results"></div>
         </div>
-  
+    </header>
 
-    <!-- Rich SEO & EEAT Authority Section -->
-    <section class="seo-footer card" style="margin-top: 35px; padding: 32px 24px; border-radius: 16px; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); grid-column: 1 / -1; width: 100%;">
-        
-        <!-- Author Byline & Content Freshness -->
-        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 14px; margin-bottom: 24px; font-size: 0.85rem; color: #94a3b8;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-shield-halved" style="color: #38bdf8;"></i>
-                <span>Engineered & Verified by <strong>Corelume Tools Engineering Team</strong></span>
-            </div>
+    <!-- Tactile Hardware Hero Header -->
+    <section class="tool-hero reveal-1">
+        <div class="hero-top">
             <div>
-                <i class="fa-regular fa-clock" style="margin-right: 4px;"></i>
-                <time datetime="2026-10-26">Updated: October 2026</time> &bull; <span style="color: #10b981; font-weight: 600;">100% Client-Side Verified</span>
+                <h1>Free QR Code Generator — No Sign Up, Instant High-Res Download</h1>
+                <p class="hero-subtitle">Permanent static QR studio with custom module geometry, gradients, CTA frames, true vector SVG &amp; up to 2048px PNG export.</p>
             </div>
-        </div>
-
-        <!-- Direct Answer Definition -->
-        <h2 style="font-size: 1.6rem; color: #f8fafc; margin-bottom: 12px; font-weight: 700;">About QR Code Generator</h2>
-        <p style="color: #e2e8f0; font-size: 1.05rem; line-height: 1.7; margin-bottom: 24px;">Free QR Code Generator is a client-side tool to create permanent, high-resolution QR codes for URLs, Wi-Fi networks, vCards, SMS, and emails with custom center logos and colors without signing up.</p>
-
-        <!-- Benchmark Statistics Grid -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 28px;">
-            
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">100%</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Permanent (Never Expire)</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">512x512</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Ultra High-Res Canvas</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">Level H</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Max Error Correction</div>
-        </div>
-  
-        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">0</div>
-            <div style="font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Sign-Ups or Fees Required</div>
-        </div>
-  
-        </div>
-
-        <!-- Key Takeaways Box (For AI Citations & Fast Extraction) -->
-        <div style="background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
-            <h3 style="color: #38bdf8; font-size: 1.15rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-bolt"></i> Key Takeaways & Quick Facts
-            </h3>
-            <ul style="list-style: none; padding: 0; margin: 0; color: #cbd5e1; font-size: 0.95rem; line-height: 1.6;">
-                
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Create 100% permanent QR codes that encode direct payload data without redirect dependencies.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Embed custom logos in the center of your QR codes without sacrificing scan readability.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Generate multiple QR codes at once using the built-in Batch QR generator.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Supports Wi-Fi credentials with automatic password and encryption formatting.</span>
-        </li>
-  
-        <li style="margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px;">
-            <i class="fa-solid fa-circle-check" style="color: #10b981; margin-top: 4px; flex-shrink: 0;"></i>
-            <span>Download print-ready 512x512 high-resolution PNG images instantly for marketing and packaging.</span>
-        </li>
-  
-            </ul>
-        </div>
-
-        <!-- Feature Specification & Comparison Table -->
-        <h3 style="font-size: 1.25rem; color: #f8fafc; margin-bottom: 14px; font-weight: 600;">How QR Code Generator Compares</h3>
-        <div style="overflow-x: auto; margin-bottom: 32px;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; color: #cbd5e1; background: rgba(0, 0, 0, 0.2); border-radius: 10px; overflow: hidden;">
-                <thead>
-                    <tr style="background: rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.15);">
-                        <th style="padding: 12px 14px; color: #f8fafc;">Feature</th>
-                        <th style="padding: 12px 14px; color: #38bdf8; text-align: center;">QR Code Generator</th>
-                        <th style="padding: 12px 14px; color: #94a3b8; text-align: center;">Standard Web Tools</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Permanent Static QR Codes (No Paywalls)</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Expire in 14 days</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Center Logo Embedding with Level H Correction</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Paid feature</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">512x512 High-Res PNG Download</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Low-res watermarked</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Batch Multi-Line QR Generation</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Requires Pro account</td>
-        </tr>
-  
-        <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
-            <td style="padding: 12px 14px; font-weight: 500;">Zero Server Tracking or Logging</td>
-            <td style="padding: 12px 14px; color: #10b981; font-weight: 600; text-align: center;"><i class="fa-solid fa-check"></i> Yes</td>
-            <td style="padding: 12px 14px; color: #94a3b8; text-align: center;">Redirect redirect tracking</td>
-        </tr>
-  
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Semantic FAQ Section -->
-        <h2 style="font-size: 1.45rem; color: #f8fafc; margin-bottom: 16px; font-weight: 700;">Frequently Asked Questions</h2>
-        <div>
-            
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> Do the QR codes created on this website expire?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">No. All QR codes generated here are permanent static QR codes containing the direct encoded payload. They do not route through intermediary redirect servers, meaning they will work forever with zero expiration dates or monthly subscription fees.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> Can I add my company or personal logo to the center of the QR code?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">Yes. Simply upload your logo in the "Custom Logo (Optional)" field. The generator automatically applies Level H Error Correction (allowing up to 30% visual coverage) and renders your logo crisp in the center of the high-resolution canvas.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> What formats can I encode with this QR tool?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">You can generate QR codes for standard website URLs, Wi-Fi network credentials (WPA/WPA2/WEP), vCard business contacts, pre-filled email messages, and SMS dispatch.</p>
-        </article>
-  
-        <article style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px;">
-            <h3 style="color: #f8fafc; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
-                <i class="fa-solid fa-circle-question" style="color: #38bdf8;"></i> Is my data secure and private when generating QR codes?
-            </h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin: 0; font-size: 0.95rem;">100% private. QR generation runs completely inside your browser client-side using JavaScript. Your text, Wi-Fi passwords, and contact info are never uploaded to our servers or saved in any database.</p>
-        </article>
-  
+            <div class="hero-pills">
+                <span class="status-pill"><i class="fa-solid fa-shield-halved"></i> 100% Client-Side</span>
+                <span class="status-pill"><i class="fa-solid fa-bezier-curve"></i> True Vector SVG</span>
+                <span class="status-pill"><i class="fa-solid fa-infinity"></i> Never Expires</span>
+            </div>
         </div>
     </section>
 
+    <!-- Main Workspace -->
+    <main class="studio-shell reveal-2">
+        <!-- Workspace Navigation Tabs -->
+        <div class="workspace-tabs" role="tablist" aria-label="QR Studio Modes">
+            <button id="tab-btn-designer" class="workspace-tab active" role="tab" aria-selected="true" data-workspace="designer">
+                <i class="fa-solid fa-sliders"></i> Studio Designer
+            </button>
+            <button id="tab-btn-batch" class="workspace-tab" role="tab" aria-selected="false" data-workspace="batch">
+                <i class="fa-solid fa-layer-group"></i> Batch QR Studio
+            </button>
+            <button id="tab-btn-verifier" class="workspace-tab" role="tab" aria-selected="false" data-workspace="verifier">
+                <i class="fa-solid fa-magnifying-glass"></i> QR Verifier &amp; History <span id="history-count-badge" class="tab-badge">0</span>
+            </button>
+        </div>
 
-    <!-- Trust, Authority & Cross-Linking Footer -->
-    <footer class="card cross-link-footer" style="text-align: center; margin-top: 40px; padding: 28px 20px; border-radius: 16px; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); width: 100%; grid-column: 1 / -1;">
-        <div style="margin-bottom: 18px;">
-            <p style="margin: 0; font-size: 0.95rem; color: #cbd5e1;"><strong>Corelume Tools Suite:</strong> 
-                <a href="https://calculator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Calculator</a> | 
-                <a href="https://color-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Color Generator</a> | 
-                <a href="https://dev-tools.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Dev Tools</a> | 
-                <a href="https://password-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Password Generator</a> | 
-                <a href="https://qr-generator.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">QR Generator</a> | 
-                <a href="https://text-tools.corelumetech.in/" style="color: #a5b4fc; text-decoration: none; margin: 0 8px; font-weight: 500;">Text Tools</a>
+        <!-- TAB 1: STUDIO DESIGNER -->
+        <section id="panel-designer" class="workspace-panel active" role="tabpanel">
+            <div class="designer-grid">
+                <!-- Left Column: Payload & Styling Controls -->
+                <div class="controls-stack">
+                    <!-- Payload Panel -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title"><i class="fa-solid fa-terminal"></i> 1. Encoded Payload</h2>
+                            <span class="panel-tag">9 FORMATS</span>
+                        </div>
+
+                        <div id="payload-pills" class="payload-pills" role="group" aria-label="Payload Type">
+                            <button type="button" class="pill-btn active" data-type="url"><i class="fa-solid fa-link"></i> URL / Text</button>
+                            <button type="button" class="pill-btn" data-type="wifi"><i class="fa-solid fa-wifi"></i> Wi-Fi</button>
+                            <button type="button" class="pill-btn" data-type="vcard"><i class="fa-regular fa-address-card"></i> vCard</button>
+                            <button type="button" class="pill-btn" data-type="email"><i class="fa-regular fa-envelope"></i> Email</button>
+                            <button type="button" class="pill-btn" data-type="sms"><i class="fa-regular fa-comment-dots"></i> SMS</button>
+                            <button type="button" class="pill-btn" data-type="whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+                            <button type="button" class="pill-btn" data-type="event"><i class="fa-regular fa-calendar"></i> Event</button>
+                            <button type="button" class="pill-btn" data-type="geo"><i class="fa-solid fa-location-dot"></i> Geo</button>
+                            <button type="button" class="pill-btn" data-type="upi"><i class="fa-solid fa-indian-rupee-sign"></i> UPI Pay</button>
+                        </div>
+
+                        <!-- URL / Text -->
+                        <div id="inputs-url" class="type-inputs active">
+                            <div class="field-group">
+                                <label class="field-label" for="qr-text">
+                                    <span>Website URL or Plain Text</span>
+                                    <span id="url-char-count" class="field-hint">22 chars</span>
+                                </label>
+                                <textarea id="qr-text" class="form-control" rows="3" placeholder="https://example.com">https://corelumetech.in</textarea>
+                                <div class="quick-chips">
+                                    <button type="button" class="mini-chip" data-sample="https://corelumetech.in">Sample URL</button>
+                                    <button type="button" class="mini-chip" data-sample="Hello from Corelume QR Studio!">Sample Text</button>
+                                    <button type="button" class="mini-chip" id="btn-clear-url">Clear</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Wi-Fi -->
+                        <div id="inputs-wifi" class="type-inputs">
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label" for="wifi-ssid">Network Name (SSID)</label>
+                                    <input type="text" id="wifi-ssid" class="form-control" placeholder="Studio_Guest_5G">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="wifi-encryption">Security</label>
+                                    <select id="wifi-encryption" class="form-control">
+                                        <option value="WPA">WPA / WPA2 / WPA3</option>
+                                        <option value="WEP">WEP</option>
+                                        <option value="nopass">None (Open)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="wifi-password">Password</label>
+                                <div class="input-with-action">
+                                    <input type="password" id="wifi-password" class="form-control" placeholder="Enter Wi-Fi passphrase">
+                                    <button type="button" id="btn-toggle-wifi-pass" class="input-action-btn" title="Show/Hide Password" aria-label="Show or hide Wi-Fi password">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <label class="checkbox-row">
+                                <input type="checkbox" id="wifi-hidden"> Hidden SSID Network
+                            </label>
+                        </div>
+
+                        <!-- vCard -->
+                        <div id="inputs-vcard" class="type-inputs">
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label" for="vcard-fname">First Name</label>
+                                    <input type="text" id="vcard-fname" class="form-control" placeholder="Ada">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="vcard-lname">Last Name</label>
+                                    <input type="text" id="vcard-lname" class="form-control" placeholder="Lovelace">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="vcard-phone">Phone</label>
+                                    <input type="tel" id="vcard-phone" class="form-control" placeholder="+1 555 014 2026">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="vcard-email">Email</label>
+                                    <input type="email" id="vcard-email" class="form-control" placeholder="ada@example.com">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="vcard-company">Organization</label>
+                                    <input type="text" id="vcard-company" class="form-control" placeholder="Corelume Tech">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="vcard-title">Job Title</label>
+                                    <input type="text" id="vcard-title" class="form-control" placeholder="Systems Architect">
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="vcard-website">Website</label>
+                                <input type="url" id="vcard-website" class="form-control" placeholder="https://corelumetech.in">
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div id="inputs-email" class="type-inputs">
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label" for="email-to">Recipient Email</label>
+                                    <input type="email" id="email-to" class="form-control" placeholder="contact@corelumetech.in">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="email-sub">Subject</label>
+                                    <input type="text" id="email-sub" class="form-control" placeholder="Project Inquiry">
+                                </div>
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="email-msg">Body Message</label>
+                                <textarea id="email-msg" class="form-control" rows="2" placeholder="Hello, I scanned your QR code..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- SMS -->
+                        <div id="inputs-sms" class="type-inputs">
+                            <div class="field-group">
+                                <label class="field-label" for="sms-phone">Phone Number</label>
+                                <input type="tel" id="sms-phone" class="form-control" placeholder="+15550198822">
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="sms-msg">Pre-filled SMS Message</label>
+                                <textarea id="sms-msg" class="form-control" rows="2" placeholder="Hi! Let's connect."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div id="inputs-whatsapp" class="type-inputs">
+                            <div class="field-group">
+                                <label class="field-label" for="wa-phone">WhatsApp Number <span class="field-hint">With country code</span></label>
+                                <input type="tel" id="wa-phone" class="form-control" placeholder="919876543210">
+                            </div>
+                            <div class="field-group">
+                                <label class="field-label" for="wa-msg">Pre-filled Message</label>
+                                <textarea id="wa-msg" class="form-control" rows="2" placeholder="Hey! I found you via QR code."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Calendar Event -->
+                        <div id="inputs-event" class="type-inputs">
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label" for="event-title">Event Title</label>
+                                    <input type="text" id="event-title" class="form-control" placeholder="Design System Review">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="event-location">Location / Link</label>
+                                    <input type="text" id="event-location" class="form-control" placeholder="Studio Room 4B">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="event-start">Start Date &amp; Time</label>
+                                    <input type="datetime-local" id="event-start" class="form-control">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="event-end">End Date &amp; Time</label>
+                                    <input type="datetime-local" id="event-end" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Geo Location -->
+                        <div id="inputs-geo" class="type-inputs">
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label" for="geo-lat">Latitude</label>
+                                    <input type="number" step="any" id="geo-lat" class="form-control" placeholder="37.7749">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="geo-lng">Longitude</label>
+                                    <input type="number" step="any" id="geo-lng" class="form-control" placeholder="-122.4194">
+                                </div>
+                            </div>
+                            <div class="quick-chips">
+                                <button type="button" class="mini-chip" id="btn-geo-sample">Use Demo Coordinates</button>
+                            </div>
+                        </div>
+
+                        <!-- UPI / Payment -->
+                        <div id="inputs-upi" class="type-inputs">
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label" for="upi-id">UPI ID (VPA)</label>
+                                    <input type="text" id="upi-id" class="form-control" placeholder="merchant@upi">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="upi-name">Payee Name</label>
+                                    <input type="text" id="upi-name" class="form-control" placeholder="Corelume Studio">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="upi-amount">Amount (INR, optional)</label>
+                                    <input type="number" step="0.01" min="0" id="upi-amount" class="form-control" placeholder="499.00">
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="upi-note">Transaction Note</label>
+                                    <input type="text" id="upi-note" class="form-control" placeholder="Invoice #104">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Designer Styling Studio Panel -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title"><i class="fa-solid fa-wand-magic-sparkles"></i> 2. Designer Styling Studio</h2>
+                            <button type="button" id="btn-reset-style" class="btn-tactile btn-sm">Reset Style</button>
+                        </div>
+
+                        <!-- Module Patterns -->
+                        <div class="studio-section">
+                            <div class="section-label"><span>Module Pattern</span><span id="pattern-label">SQUARE</span></div>
+                            <div id="pattern-grid" class="option-grid" role="group" aria-label="Module Pattern">
+                                <button type="button" class="opt-card active" data-pattern="square">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                                    Square
+                                </button>
+                                <button type="button" class="opt-card" data-pattern="rounded">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="2.2"/><rect x="14" y="3" width="7" height="7" rx="2.2"/><rect x="3" y="14" width="7" height="7" rx="2.2"/><rect x="14" y="14" width="7" height="7" rx="2.2"/></svg>
+                                    Rounded
+                                </button>
+                                <button type="button" class="opt-card" data-pattern="dots">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6.5" cy="6.5" r="3.5"/><circle cx="17.5" cy="6.5" r="3.5"/><circle cx="6.5" cy="17.5" r="3.5"/><circle cx="17.5" cy="17.5" r="3.5"/></svg>
+                                    Dots
+                                </button>
+                                <button type="button" class="opt-card" data-pattern="diamond">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6.5,2.5 10.5,6.5 6.5,10.5 2.5,6.5"/><polygon points="17.5,2.5 21.5,6.5 17.5,10.5 13.5,6.5"/><polygon points="6.5,13.5 10.5,17.5 6.5,21.5 2.5,17.5"/><polygon points="17.5,13.5 21.5,17.5 17.5,21.5 13.5,17.5"/></svg>
+                                    Diamond
+                                </button>
+                                <button type="button" class="opt-card" data-pattern="bars">
+                                    <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="3" width="4" height="18" rx="2"/><rect x="10" y="6" width="4" height="15" rx="2"/><rect x="16.5" y="3" width="4" height="12" rx="2"/></svg>
+                                    Vertical Bars
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Corner Finder Eyes -->
+                        <div class="studio-section">
+                            <div class="section-label"><span>Corner Finder Eyes</span><span id="eye-label">CLASSIC</span></div>
+                            <div id="eye-grid" class="option-grid" role="group" aria-label="Finder Eye Style">
+                                <button type="button" class="opt-card active" data-eye="classic">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18"/><rect x="8.5" y="8.5" width="7" height="7" fill="currentColor" stroke="none"/></svg>
+                                    Classic
+                                </button>
+                                <button type="button" class="opt-card" data-eye="rounded">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="4.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg>
+                                    Rounded
+                                </button>
+                                <button type="button" class="opt-card" data-eye="circle">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg>
+                                    Circle
+                                </button>
+                                <button type="button" class="opt-card" data-eye="leaf">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 10C3 5.5 5.5 3 10 3H21V14C21 18.5 18.5 21 14 21H3V10Z"/><path d="M8.5 11.5C8.5 9.6 9.6 8.5 11.5 8.5H15.5V12.5C15.5 14.4 14.4 15.5 12.5 15.5H8.5V11.5Z" fill="currentColor" stroke="none"/></svg>
+                                    Leaf
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Colors & Gradient -->
+                        <div class="studio-section">
+                            <div class="section-label">
+                                <span>Color &amp; Gradient Fill</span>
+                                <div class="seg-toggle" role="group" aria-label="Foreground Fill Mode">
+                                    <button type="button" id="fill-solid-btn" class="seg-btn active" data-fill="solid">Solid</button>
+                                    <button type="button" id="fill-grad-btn" class="seg-btn" data-fill="gradient">Gradient</button>
+                                </div>
+                            </div>
+
+                            <div class="color-row">
+                                <div class="field-group">
+                                    <label class="field-label" for="color-dark">Foreground</label>
+                                    <div class="color-picker-box">
+                                        <input type="color" id="color-dark" value="#161614">
+                                        <input type="text" id="color-dark-hex" class="color-hex-input" value="#161614" maxlength="7" aria-label="Foreground Hex">
+                                    </div>
+                                </div>
+                                <div class="field-group" id="gradient-color-2-wrap" style="display: none;">
+                                    <label class="field-label" for="color-dark-2">Gradient End</label>
+                                    <div class="color-picker-box">
+                                        <input type="color" id="color-dark-2" value="#0055FF">
+                                        <input type="text" id="color-dark-2-hex" class="color-hex-input" value="#0055FF" maxlength="7" aria-label="Gradient End Hex">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="color-light">Background</label>
+                                    <div class="color-picker-box">
+                                        <input type="color" id="color-light" value="#FFFFFF">
+                                        <input type="text" id="color-light-hex" class="color-hex-input" value="#FFFFFF" maxlength="7" aria-label="Background Hex">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="eye-color">
+                                        <span>Eye Accent</span>
+                                        <label class="checkbox-row" style="font-size:0.72rem; font-weight:600;">
+                                            <input type="checkbox" id="eye-custom-toggle"> Custom
+                                        </label>
+                                    </label>
+                                    <div class="color-picker-box">
+                                        <input type="color" id="eye-color" value="#0055FF" disabled>
+                                        <input type="text" id="eye-color-hex" class="color-hex-input" value="#0055FF" maxlength="7" disabled aria-label="Eye Accent Hex">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="gradient-angle-wrap" class="field-group" style="display: none; margin-top: 10px;">
+                                <label class="field-label" for="gradient-angle">Gradient Direction</label>
+                                <select id="gradient-angle" class="form-control">
+                                    <option value="135">Diagonal (135° Top-Left → Bottom-Right)</option>
+                                    <option value="90">Vertical (90° Top → Bottom)</option>
+                                    <option value="0">Horizontal (0° Left → Right)</option>
+                                    <option value="45">Diagonal (45° Bottom-Left → Top-Right)</option>
+                                </select>
+                            </div>
+
+                            <div class="palette-presets">
+                                <button type="button" class="palette-swatch" data-fg="#161614" data-fg2="#161614" data-bg="#FFFFFF" data-eye="#0055FF" data-eyecustom="0" data-mode="solid">
+                                    <span class="swatch-dots"><span style="background:#161614"></span><span style="background:#FFFFFF"></span></span> Studio Ink
+                                </button>
+                                <button type="button" class="palette-swatch" data-fg="#0033AA" data-fg2="#0077FF" data-bg="#F7FAFF" data-eye="#0033AA" data-eyecustom="1" data-mode="gradient">
+                                    <span class="swatch-dots"><span style="background:#0033AA"></span><span style="background:#0077FF"></span></span> Blueprint
+                                </button>
+                                <button type="button" class="palette-swatch" data-fg="#064E3B" data-fg2="#059669" data-bg="#FFFFFF" data-eye="#064E3B" data-eyecustom="1" data-mode="gradient">
+                                    <span class="swatch-dots"><span style="background:#064E3B"></span><span style="background:#059669"></span></span> Emerald
+                                </button>
+                                <button type="button" class="palette-swatch" data-fg="#9A3412" data-fg2="#E04400" data-bg="#FFFDF9" data-eye="#161614" data-eyecustom="1" data-mode="gradient">
+                                    <span class="swatch-dots"><span style="background:#E04400"></span><span style="background:#161614"></span></span> Sunset Coral
+                                </button>
+                                <button type="button" class="palette-swatch" data-fg="#F5F3EE" data-fg2="#F5F3EE" data-bg="#161614" data-eye="#0055FF" data-eyecustom="0" data-mode="solid">
+                                    <span class="swatch-dots"><span style="background:#F5F3EE"></span><span style="background:#161614"></span></span> Inverted Dark
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Designer CTA Frames -->
+                        <div class="studio-section">
+                            <div class="section-label"><span>Designer CTA Frame</span><span id="frame-label">NONE</span></div>
+                            <div id="frame-grid" class="option-grid" role="group" aria-label="Designer CTA Frame">
+                                <button type="button" class="opt-card active" data-frame="none">
+                                    <i class="fa-regular fa-square"></i> None
+                                </button>
+                                <button type="button" class="opt-card" data-frame="bottom-pill">
+                                    <i class="fa-solid fa-tablet-screen-button"></i> Bottom Pill
+                                </button>
+                                <button type="button" class="opt-card" data-frame="retro-ticket">
+                                    <i class="fa-solid fa-ticket"></i> Retro Ticket
+                                </button>
+                                <button type="button" class="opt-card" data-frame="minimal-border">
+                                    <i class="fa-regular fa-object-group"></i> Minimal Border
+                                </button>
+                            </div>
+                            <div id="frame-text-wrap" class="field-group" style="display: none; margin-top: 10px;">
+                                <label class="field-label" for="frame-text">Frame CTA Text</label>
+                                <input type="text" id="frame-text" class="form-control" value="SCAN ME" maxlength="24" placeholder="SCAN ME">
+                            </div>
+                        </div>
+
+                        <!-- Center Logo & ECC Studio -->
+                        <div class="studio-section">
+                            <div class="section-label"><span>Center Logo &amp; Error Correction</span><span id="ecc-lock-note" class="field-hint">Level M (15%)</span></div>
+                            <div id="icon-preset-grid" class="icon-preset-grid" role="group" aria-label="Center Icon Presets">
+                                <button type="button" class="icon-preset-btn active" data-icon="none"><i class="fa-solid fa-ban"></i>None</button>
+                                <button type="button" class="icon-preset-btn" data-icon="link"><i class="fa-solid fa-link"></i>Link</button>
+                                <button type="button" class="icon-preset-btn" data-icon="wifi"><i class="fa-solid fa-wifi"></i>Wi-Fi</button>
+                                <button type="button" class="icon-preset-btn" data-icon="mail"><i class="fa-solid fa-envelope"></i>Mail</button>
+                                <button type="button" class="icon-preset-btn" data-icon="phone"><i class="fa-solid fa-phone"></i>Phone</button>
+                                <button type="button" class="icon-preset-btn" data-icon="chat"><i class="fa-solid fa-comment"></i>Chat</button>
+                                <button type="button" class="icon-preset-btn" data-icon="star"><i class="fa-solid fa-star"></i>Star</button>
+                                <button type="button" class="icon-preset-btn" data-icon="shop"><i class="fa-solid fa-bag-shopping"></i>Shop</button>
+                                <button type="button" class="icon-preset-btn" data-icon="map"><i class="fa-solid fa-location-dot"></i>Map</button>
+                            </div>
+
+                            <div class="field-grid" style="margin-top: 12px;">
+                                <div class="field-group">
+                                    <label class="field-label" for="qr-logo">Upload Custom Logo</label>
+                                    <div style="display: flex; gap: 6px; align-items: center;">
+                                        <input type="file" id="qr-logo" class="form-control" accept="image/*" style="padding: 7px 10px; font-size: 0.82rem;">
+                                        <button type="button" id="btn-clear-logo" class="btn-tactile btn-sm" title="Remove Logo" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label" for="ecc-select">Error Correction</label>
+                                    <select id="ecc-select" class="form-control">
+                                        <option value="L">Level L (7% recovery)</option>
+                                        <option value="M" selected>Level M (15% recovery)</option>
+                                        <option value="Q">Level Q (25% recovery)</option>
+                                        <option value="H">Level H (30% recovery)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="field-grid" style="margin-top: 10px; align-items: center;">
+                                <div class="field-group">
+                                    <label class="field-label" for="logo-size">Logo Size</label>
+                                    <div class="range-row">
+                                        <input type="range" id="logo-size" min="15" max="28" value="22">
+                                        <span id="logo-size-val" class="range-val">22%</span>
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <label class="checkbox-row" style="margin-top: 18px;">
+                                        <input type="checkbox" id="logo-badge-bg" checked> Rounded Badge Backing
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Preview, Scannability Meter & Pro Export -->
+                <div class="preview-sticky">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title"><i class="fa-solid fa-eye"></i> Live Studio Preview</h2>
+                            <span class="panel-tag mono" id="live-status-tag">READY</span>
+                        </div>
+
+                        <div class="preview-stage" id="qrcode-stage">
+                            <canvas id="qr-canvas-preview" width="512" height="512"></canvas>
+                            <div id="preview-empty" class="preview-empty" style="display: none;">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <div>Enter payload fields on the left to generate a live QR code.</div>
+                            </div>
+                        </div>
+
+                        <div class="payload-readout">
+                            <span id="payload-preview-text" class="payload-code">https://corelumetech.in</span>
+                            <button type="button" id="btn-copy-payload" class="btn-tactile btn-sm" title="Copy Encoded String">
+                                <i class="fa-regular fa-copy"></i> Copy Text
+                            </button>
+                        </div>
+
+                        <!-- Live Scannability & Contrast Meter -->
+                        <div class="scannability-box" style="margin-top: 14px;">
+                            <div class="scan-header">
+                                <span class="scan-title"><i class="fa-solid fa-signal"></i> Scannability &amp; Contrast Meter</span>
+                                <span id="scan-status-badge" class="scan-badge optimal">OPTIMAL</span>
+                            </div>
+                            <div class="scan-bar-track">
+                                <div id="scan-bar-fill" class="scan-bar-fill" style="width: 96%; background: var(--good);"></div>
+                            </div>
+                            <div class="scan-metrics">
+                                <span id="scan-contrast-val">Contrast: 18.1:1</span>
+                                <span id="scan-matrix-val">Grid: 25×25</span>
+                                <span id="scan-ecc-val">ECC: M</span>
+                            </div>
+                        </div>
+
+                        <!-- Export Resolution & Pro Export Suite -->
+                        <div class="field-group" style="margin-top: 14px;">
+                            <label class="field-label" for="export-size">PNG Export Resolution</label>
+                            <select id="export-size" class="form-control">
+                                <option value="512">512 × 512 px (Web / Social)</option>
+                                <option value="1024" selected>1024 × 1024 px (HD Digital)</option>
+                                <option value="2048">2048 × 2048 px (Ultra Print)</option>
+                            </select>
+                        </div>
+
+                        <div class="export-actions" style="margin-top: 12px;">
+                            <button type="button" id="btn-download-png" class="btn-tactile btn-accent">
+                                <i class="fa-solid fa-download"></i> Download PNG
+                            </button>
+                            <button type="button" id="btn-download-svg" class="btn-tactile">
+                                <i class="fa-solid fa-bezier-curve"></i> Vector SVG
+                            </button>
+                            <button type="button" id="btn-copy-image" class="btn-tactile">
+                                <i class="fa-regular fa-clipboard"></i> Copy Image
+                            </button>
+                            <button type="button" id="btn-print-sheet" class="btn-tactile">
+                                <i class="fa-solid fa-print"></i> Print Sticker Sheet
+                            </button>
+                            <button type="button" id="btn-save-history" class="btn-tactile btn-full">
+                                <i class="fa-solid fa-bookmark"></i> Save Snapshot to Local History
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BATCH QR STUDIO -->
+        <section id="panel-batch" class="workspace-panel" role="tabpanel">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title"><i class="fa-solid fa-layer-group"></i> Batch QR Studio</h2>
+                    <span class="panel-tag">USES ACTIVE DESIGNER STYLE</span>
+                </div>
+                <p style="margin: 0 0 12px; color: var(--ink-muted); font-size: 0.92rem;">
+                    Enter one URL, SKU, Wi-Fi string, or text payload per line. Each QR code inherits your active Designer colors, module pattern, finder eyes, and frame.
+                </p>
+                <div class="field-group">
+                    <label class="field-label" for="batch-text">
+                        <span>Batch Payloads (One Per Line)</span>
+                        <span id="batch-line-count" class="field-hint">3 lines</span>
+                    </label>
+                    <textarea id="batch-text" class="form-control" rows="6" placeholder="https://corelumetech.in&#10;https://qr-generator.corelumetech.in&#10;ASSET-ID-001">https://corelumetech.in
+https://qr-generator.corelumetech.in
+https://dev-tools.corelumetech.in</textarea>
+                </div>
+
+                <div class="batch-toolbar">
+                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <button type="button" id="btn-batch-generate" class="btn-tactile btn-accent">
+                            <i class="fa-solid fa-bolt"></i> Generate Batch QRs
+                        </button>
+                        <button type="button" id="btn-batch-sample" class="btn-tactile">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample List
+                        </button>
+                    </div>
+                    <button type="button" id="btn-batch-sheet" class="btn-tactile" disabled>
+                        <i class="fa-solid fa-table-cells"></i> Download Contact Sheet PNG
+                    </button>
+                </div>
+
+                <div id="batch-results" class="batch-results"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: QR VERIFIER & HISTORY -->
+        <section id="panel-verifier" class="workspace-panel" role="tabpanel">
+            <div class="verifier-grid">
+                <!-- QR Image Verifier -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><i class="fa-solid fa-qrcode"></i> Offline QR Image Verifier</h2>
+                        <span class="panel-tag">DRAG / PASTE CTRL+V</span>
+                    </div>
+
+                    <div id="verifier-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop or select QR image to decode">
+                        <i class="fa-solid fa-file-arrow-up"></i>
+                        <div style="font-weight: 700; margin-bottom: 4px;">Drop QR Image, Click to Browse, or Press Ctrl+V</div>
+                        <div style="font-size: 0.82rem; color: var(--ink-muted);">Decodes locally via browser BarcodeDetector API — zero server upload</div>
+                        <input type="file" id="verifier-file" accept="image/*" hidden>
+                    </div>
+
+                    <div id="verifier-compat-note" style="margin-top: 12px; font-size: 0.82rem; color: var(--ink-muted);"></div>
+
+                    <div id="verifier-result" class="verifier-result" style="display: none;">
+                        <img id="verifier-preview-img" class="verifier-preview-img" alt="Uploaded QR preview">
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+                            <span id="verifier-detected-type" class="panel-tag">DECODED</span>
+                            <div style="display: flex; gap: 6px;">
+                                <button type="button" id="btn-verifier-copy" class="btn-tactile btn-sm"><i class="fa-regular fa-copy"></i> Copy</button>
+                                <button type="button" id="btn-verifier-load" class="btn-tactile btn-sm btn-accent"><i class="fa-solid fa-pen-to-square"></i> Edit in Studio</button>
+                            </div>
+                        </div>
+                        <pre id="verifier-decoded-text" class="mono" style="margin: 0; font-size: 0.8rem; white-space: pre-wrap; word-break: break-all; background: var(--surface); padding: 10px; border-radius: 8px; border: 1px solid var(--border);"></pre>
+                    </div>
+                </div>
+
+                <!-- Local History Archive -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent QR History (Last 12)</h2>
+                        <button type="button" id="btn-clear-history" class="btn-tactile btn-sm"><i class="fa-regular fa-trash-can"></i> Clear</button>
+                    </div>
+                    <p style="margin: 0 0 12px; font-size: 0.84rem; color: var(--ink-muted);">
+                        Saved strictly in your browser's <code>localStorage</code>. Click any snapshot to restore its payload and custom design into Studio Designer.
+                    </p>
+                    <div id="history-list" class="history-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Swiss Editorial Technical Specification Sheet -->
+    <section class="spec-sheet reveal-3" aria-label="Technical Specification Sheet">
+        <div class="spec-card">
+            <div class="spec-topbar">
+                <div>
+                    <i class="fa-solid fa-shield-halved" style="color: var(--accent);"></i>
+                    Engineered &amp; Verified by <strong>Corelume Tools Engineering Team</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <time datetime="2026-12-11">Updated: December 2026</time>
+                    <span class="spec-verified-pill">100% Client-Side Verified</span>
+                </div>
+            </div>
+
+            <div class="spec-upper-grid">
+                <div>
+                    <h2>About Corelume QR Code Studio</h2>
+                    <p class="spec-lead">
+                        Corelume QR Generator is a zero-signup, client-side encoding studio for permanent static QR codes across 9 structured payload standards, complete with custom vector module geometry, finder eye styling, gradients, CTA frames, and print-ready PNG/SVG exports.
+                    </p>
+                    <div class="benchmark-grid">
+                        <div class="bench-tile">
+                            <div class="bench-val">100%</div>
+                            <div class="bench-lbl">Permanent Static</div>
+                        </div>
+                        <div class="bench-tile">
+                            <div class="bench-val">2048px</div>
+                            <div class="bench-lbl">Max Print PNG</div>
+                        </div>
+                        <div class="bench-tile">
+                            <div class="bench-val">SVG</div>
+                            <div class="bench-lbl">True Vector Out</div>
+                        </div>
+                        <div class="bench-tile">
+                            <div class="bench-val">9 Types</div>
+                            <div class="bench-lbl">Payload Standards</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="takeaways-box">
+                    <h3><i class="fa-solid fa-bolt" style="color: var(--accent);"></i> Key Technical Capabilities</h3>
+                    <ul class="takeaways-list">
+                        <li><i class="fa-solid fa-circle-check"></i><span>Direct static payloads (URL, Wi-Fi, vCard, Email, SMS, WhatsApp, VEVENT, Geo, UPI) never expire or depend on redirect servers.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span>True vector SVG and high-DPI Canvas engine with 5 module patterns, 4 finder eye styles, and solid or linear gradient fills.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span>Automatic Level H (30%) error correction lock when center vector icons or custom logos are applied.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span>Live WCAG 2.1 luminance contrast meter flags low-contrast color combinations before printing.</span></li>
+                        <li><i class="fa-solid fa-circle-check"></i><span>Batch QR Studio generates styled cards and unified Contact Sheet PNGs in one click.</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Specification Comparison</h3>
+            <div class="table-wrap">
+                <table class="spec-table">
+                    <thead>
+                        <tr>
+                            <th>Capability</th>
+                            <th>Corelume QR Studio</th>
+                            <th>Typical Web Generators</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Permanent Static Payloads</strong></td>
+                            <td style="color: var(--good); font-weight: 700;">Yes — Never expires, zero paywalls</td>
+                            <td>Often wrapped in expiring trial redirects</td>
+                        </tr>
+                        <tr>
+                            <td><strong>True Vector SVG + 2048px PNG</strong></td>
+                            <td style="color: var(--good); font-weight: 700;">Yes — Instant clean export</td>
+                            <td>Locked behind pro subscriptions</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Custom Patterns, Eyes, Gradients &amp; Frames</strong></td>
+                            <td style="color: var(--good); font-weight: 700;">Yes — Full designer studio included</td>
+                            <td>Basic black square output only</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Batch Studio &amp; Contact Sheet PNG</strong></td>
+                            <td style="color: var(--good); font-weight: 700;">Yes — Multi-line + combined sheet</td>
+                            <td>Paid tier or manual one-by-one download</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Privacy &amp; Offline Execution</strong></td>
+                            <td style="color: var(--good); font-weight: 700;">100% browser-local JavaScript</td>
+                            <td>Payloads logged on remote servers</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Frequently Asked Questions</h3>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>Do the QR codes created on this website expire?</summary>
+                    <p>No. All QR codes generated here are permanent static QR codes containing the direct encoded payload. They do not route through intermediary redirect servers, meaning they work forever with zero expiration dates or subscription fees.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I export true vector SVG and print-ready high-resolution PNG files?</summary>
+                    <p>Yes. Export crisp true vector SVG files for infinite scaling in Illustrator, Figma, or print presses, download PNGs at 512px, 1024px, or 2048px, copy directly to your clipboard, or print a multi-sticker sheet.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How does the custom logo and icon studio preserve scannability?</summary>
+                    <p>Whenever you choose one of the 8 built-in vector icon presets or upload a custom logo, the engine automatically switches Error Correction to Level H (30% recovery) and evaluates WCAG contrast plus logo coverage in real time.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>What formats can I encode with this QR tool?</summary>
+                    <p>You can generate QR codes for 9 formats: URLs / Text, Wi-Fi credentials (WPA/WPA2/WEP), vCard 3.0 contacts, Email, SMS, WhatsApp links, Calendar Events (VEVENT), Geo coordinates, and UPI payment links.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Is my data secure and private when generating or verifying QR codes?</summary>
+                    <p>100% private. Everything—encoding, Canvas/SVG rendering, Batch Contact Sheet creation, and BarcodeDetector image verification—runs strictly inside your browser with zero server uploads.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cross-Linking & Legal Footer -->
+    <footer class="studio-footer">
+        <div class="footer-card">
+            <div class="footer-links">
+                <span><strong>Corelume Suite:</strong></span>
+                <a href="https://calculator.corelumetech.in/">Calculator</a>
+                <a href="https://color-generator.corelumetech.in/">Color Generator</a>
+                <a href="https://dev-tools.corelumetech.in/">Dev Tools</a>
+                <a href="https://password-generator.corelumetech.in/">Password Generator</a>
+                <a href="https://qr-generator.corelumetech.in/">QR Generator</a>
+                <a href="https://text-tools.corelumetech.in/">Text Tools</a>
+            </div>
+            <div class="footer-links">
+                <a href="#about" class="open-legal-modal" data-tab="about">About</a>
+                <a href="#privacy" class="open-legal-modal" data-tab="privacy">Privacy Policy</a>
+                <a href="#terms" class="open-legal-modal" data-tab="terms">Terms of Service</a>
+                <a href="#contact" class="open-legal-modal" data-tab="contact">Contact Support</a>
+                <a href="https://qr-generator.corelumetech.in/llms.txt" target="_blank" rel="noopener">llms.txt</a>
+            </div>
+            <p class="footer-copy">
+                &copy; 2024&ndash;2026 <strong>Corelume Tech</strong>. All rights reserved. 100% Client-Side Processing &bull; Contact: <a href="mailto:contact@corelumetech.in" style="color: inherit;">contact@corelumetech.in</a>
             </p>
         </div>
-        <div style="margin-bottom: 16px; font-size: 0.85rem; color: #94a3b8;">
-            <a href="#about" class="open-legal-modal" data-tab="about" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">About</a> &bull;
-            <a href="#privacy" class="open-legal-modal" data-tab="privacy" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Privacy Policy</a> &bull;
-            <a href="#terms" class="open-legal-modal" data-tab="terms" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Terms of Service</a> &bull;
-            <a href="#contact" class="open-legal-modal" data-tab="contact" style="color: #94a3b8; text-decoration: none; margin: 0 10px;">Contact Support</a> &bull;
-            <a href="https://qr-generator.corelumetech.in/llms.txt" target="_blank" style="color: #38bdf8; text-decoration: none; margin: 0 10px;">llms.txt</a>
-        </div>
-        <p style="margin: 0; font-size: 0.8rem; color: #64748b;">
-            &copy; 2024&ndash;2026 <strong>Corelume Tech</strong>. All rights reserved. 100% Client-Side Processing &bull; No Server Storage &bull; Private & Secure.
-        </p>
     </footer>
 
+    <!-- Print Sticker Sheet Container (print media only) -->
+    <div id="print-sheet" aria-hidden="true"></div>
 
-        
+    <!-- Non-blocking Toast -->
+    <div id="toast" role="status" aria-live="polite"></div>
 
-        
-
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="shortcuts-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+        <div class="modal-card" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3 id="shortcuts-title"><i class="fa-regular fa-keyboard" style="color: var(--accent);"></i> Keyboard Shortcuts</h3>
+                <button type="button" id="shortcuts-modal-close" class="modal-close" aria-label="Close shortcuts">&times;</button>
+            </div>
+            <div>
+                <div class="shortcut-row"><span>Open Keyboard Shortcuts</span><kbd class="kbd-key">?</kbd></div>
+                <div class="shortcut-row"><span>Toggle Paper Light / Studio Dark</span><kbd class="kbd-key">T</kbd></div>
+                <div class="shortcut-row"><span>Toggle Tactile Click SFX</span><kbd class="kbd-key">S</kbd></div>
+                <div class="shortcut-row"><span>Switch to Studio Designer</span><kbd class="kbd-key">1</kbd></div>
+                <div class="shortcut-row"><span>Switch to Batch QR Studio</span><kbd class="kbd-key">2</kbd></div>
+                <div class="shortcut-row"><span>Switch to Verifier &amp; History</span><kbd class="kbd-key">3</kbd></div>
+                <div class="shortcut-row"><span>Close Active Modal</span><kbd class="kbd-key">Esc</kbd></div>
+            </div>
+        </div>
     </div>
+
+    <!-- Legal & Transparency Modal -->
+    <div id="legal-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="legal-modal-title">Corelume Tech — Transparency &amp; Legal</h3>
+                <button type="button" id="legal-modal-close" class="modal-close" aria-label="Close legal modal">&times;</button>
+            </div>
+            <div class="legal-tabs">
+                <button type="button" id="tab-about" class="legal-tab-btn active">About Us</button>
+                <button type="button" id="tab-privacy" class="legal-tab-btn">Privacy Policy</button>
+                <button type="button" id="tab-terms" class="legal-tab-btn">Terms of Service</button>
+                <button type="button" id="tab-contact" class="legal-tab-btn">Contact</button>
+            </div>
+            <div id="content-about" class="legal-content">
+                <p><strong>About Corelume Tools:</strong> Corelume Tech creates fast, privacy-focused, 100% client-side web utility tools for developers, designers, writers, and power users worldwide.</p>
+                <p>Our mission is to provide reliable web utilities that never compromise your personal data. We keep all core tools completely free and supported by non-intrusive advertising, while ensuring every calculation, QR encoding, and image render executes inside your browser's local sandbox.</p>
+                <p>Engineered by Corelume Tech with modern web standards, zero tracking cookies on your tool inputs, and instant client-side execution.</p>
+            </div>
+            <div id="content-privacy" class="legal-content" style="display: none;">
+                <p><strong>Effective Date:</strong> December 2026</p>
+                <p><strong>1. Zero Data Collection:</strong> We do not log, store, inspect, or transmit any URLs, Wi-Fi passwords, vCards, UPI links, images, or QR payloads you process using our tools. All operations run strictly on your local device.</p>
+                <p><strong>2. Local Storage Only:</strong> Theme preferences, SFX preferences, and your optional 12-item QR history remain exclusively inside your browser's <code>localStorage</code> and can be cleared anytime.</p>
+                <p><strong>3. Advertising Disclosure:</strong> We display third-party advertisements to keep our utilities free for everyone. Advertising partners may use standardized cookies to serve non-intrusive ads. Your proprietary text, Wi-Fi credentials, logos, and QR payloads are never shared with or accessible to ad networks.</p>
+                <p>Questions? Contact us at <a href="mailto:contact@corelumetech.in">contact@corelumetech.in</a>.</p>
+            </div>
+            <div id="content-terms" class="legal-content" style="display: none;">
+                <p><strong>1. Free License:</strong> Corelume Tools provides all utilities free of charge for personal and commercial usage without requiring an account or subscription.</p>
+                <p><strong>2. As-Is Provision:</strong> Tools are provided on an "as-is" and "as-available" basis without warranties of any kind. Users should always test-scan customized QR codes before large-scale commercial printing.</p>
+                <p><strong>3. Acceptable Use:</strong> Users agree not to misuse or attempt automated denial-of-service against our static hosting infrastructure.</p>
+            </div>
+            <div id="content-contact" class="legal-content" style="display: none;">
+                <p>Have feedback, feature requests, or questions regarding our suite of online tools? Reach out anytime.</p>
+                <p><strong>Official Email:</strong> <a href="mailto:contact@corelumetech.in">contact@corelumetech.in</a></p>
+                <p><strong>Developer Organization:</strong> Corelume Tech (https://corelumetech.in)</p>
+                <p><strong>Response Time:</strong> Typically within 24 to 48 business hours.</p>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
-
-<!-- Legal & Transparency Modal -->
-<div id="legal-modal" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); z-index: 99999; justify-content: center; align-items: center; padding: 20px;">
-    <div style="background: #0f172a; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; width: 100%; max-width: 700px; max-height: 85vh; overflow-y: auto; padding: 30px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); position: relative; color: #f8fafc;">
-        <button id="legal-modal-close" style="position: absolute; top: 18px; right: 20px; background: rgba(255, 255, 255, 0.1); border: none; color: #f8fafc; font-size: 1.2rem; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
-        <div style="display: flex; gap: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 15px; margin-bottom: 20px;">
-            <button id="tab-about" class="legal-tab-btn" style="background: none; border: none; color: #38bdf8; font-weight: 600; font-size: 1rem; cursor: pointer;">About Us</button>
-            <button id="tab-privacy" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Privacy Policy</button>
-            <button id="tab-terms" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Terms of Service</button>
-            <button id="tab-contact" class="legal-tab-btn" style="background: none; border: none; color: #94a3b8; font-weight: 600; font-size: 1rem; cursor: pointer;">Contact</button>
-        </div>
-        <div id="content-about" class="legal-content">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">About Corelume Tools</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Corelume Tech creates fast, privacy-focused, 100% client-side web utility tools for developers, designers, writers, and power users worldwide.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Our mission is to provide fast, privacy-focused web utilities that never compromise your personal data. We keep all core utilities completely free and supported by non-intrusive advertising, while ensuring every calculation, conversion, string transformation, and password generation executes directly inside your browser's local sandbox.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;">Founded & engineered by Corelume Tech. Built with modern web standards, zero tracking cookies, and sub-millisecond execution speeds.</p>
-        </div>
-        <div id="content-privacy" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Privacy Policy (100% Client-Side Guarantee)</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>Effective Date:</strong> October 2026</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>1. Zero Data Collection:</strong> We do not log, store, inspect, or transmit any inputs, text, passwords, images, QR payloads, or files you process using our tools. All operations run strictly on your local device.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>2. Offline Processing:</strong> All algorithms execute within client-side JavaScript Web Workers and Canvas contexts without making outbound API requests containing your data.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>3. Client-Side Privacy: We do not log, profile, or sell your input data. All processed inputs remain in volatile browser memory.
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>4. Advertising Disclosure:</strong> We display third-party advertisements to keep our utilities 100% free for everyone. Advertising partners may use standardized cookies to serve non-intrusive ads. Your proprietary text, passwords, images, and calculations are never shared with or accessible to ad networks.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;">Questions? Contact our Data Protection Officer at <a href="mailto:contact@corelumetech.in" style="color: #38bdf8;">contact@corelumetech.in</a>.</p>
-        </div>
-        <div id="content-terms" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Terms of Service</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>1. Free License:</strong> Corelume Tools provides all utilities free of charge for personal and commercial usage without requiring an account or subscription.</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;"><strong>2. As-Is Provision:</strong> Tools are provided on an "as-is" and "as-available" basis without warranties of any kind. While we rigorously test all algorithms (such as WCAG contrast and cryptographic generators), users should independently verify critical calculations.</p>
-            <p style="color: #cbd5e1; line-height: 1.6;"><strong>3. Acceptable Use:</strong> Users agree not to misuse or attempt automated denial-of-service against our static hosting infrastructure.</p>
-        </div>
-        <div id="content-contact" class="legal-content" style="display: none;">
-            <h3 style="color: #f8fafc; margin-bottom: 12px; font-size: 1.3rem;">Contact Corelume Support</h3>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 12px;">Have feedback, feature requests, or questions regarding our suite of online tools? We'd love to hear from you!</p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 8px;"><strong>Official Email:</strong> <a href="mailto:contact@corelumetech.in" style="color: #38bdf8;">contact@corelumetech.in</a></p>
-            <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 8px;"><strong>Developer Organization:</strong> Corelume Tech (https://corelumetech.in)</p>
-            <p style="color: #cbd5e1; line-height: 1.6;"><strong>Response Time:</strong> Typically within 24 to 48 business hours.</p>
-        </div>
-    </div>
-</div>
-<script>
-(function() {
-    function initLegalModal() {
-        const modal = document.getElementById('legal-modal');
-        const closeBtn = document.getElementById('legal-modal-close');
-        if (!modal || !closeBtn) return;
-        
-        const tabs = ['about', 'privacy', 'terms', 'contact'];
-        function showTab(name) {
-            tabs.forEach(t => {
-                const btn = document.getElementById('tab-' + t);
-                const content = document.getElementById('content-' + t);
-                if (btn && content) {
-                    if (t === name) {
-                        btn.style.color = '#38bdf8';
-                        content.style.display = 'block';
-                    } else {
-                        btn.style.color = '#94a3b8';
-                        content.style.display = 'none';
-                    }
-                }
-            });
-            modal.style.display = 'flex';
-        }
-
-        tabs.forEach(t => {
-            const btn = document.getElementById('tab-' + t);
-            if (btn) btn.addEventListener('click', () => showTab(t));
-        });
-
-        document.querySelectorAll('.open-legal-modal').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const tab = link.getAttribute('data-tab') || 'about';
-                showTab(tab);
-            });
-        });
-
-        closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
-        modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initLegalModal);
-    } else {
-        initLegalModal();
-    }
-})();
-</script>
-
 </body>
 </html>
